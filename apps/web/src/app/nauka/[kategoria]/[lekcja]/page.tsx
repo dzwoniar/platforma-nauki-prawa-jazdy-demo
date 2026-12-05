@@ -3,9 +3,6 @@ import { notFound } from "next/navigation";
 import { LessonPlayer } from "@/components/learn/lesson-player";
 import { WarmUp } from "@/components/warm-up";
 import { categoryFromSlug } from "@/lib/material-catalog";
-import { lessonParams } from "@/lib/static-params";
-
-export const generateStaticParams = lessonParams;
 
 type Params = { params: Promise<{ kategoria: string; lekcja: string }> };
 

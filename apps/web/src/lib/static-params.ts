@@ -4,6 +4,7 @@ import { STATIC_DEMO } from "@/lib/static-demo";
 import { categorySlugs, slugForCategory } from "@/lib/material-catalog";
 
 // Tylko dla makiety: lista stron do wygenerowania z content/packages (te same pliki, które serwuje learning-api).
+// scripts/build-static-demo.mjs podpina te funkcje jako generateStaticParams na czas statycznego buildu.
 // W pełnej wersji strony renderują się na żądanie, więc zwracamy pustą listę.
 
 type Material = { id: string; category: "B" | "C" | "C+E"; status: string };

@@ -4,9 +4,6 @@ import { Dashboard } from "@/components/learn/dashboard";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { WarmUp } from "@/components/warm-up";
 import { categoryFromSlug } from "@/lib/material-catalog";
-import { categoryParams } from "@/lib/static-params";
-
-export const generateStaticParams = categoryParams;
 
 type Params = { params: Promise<{ kategoria: string }> };
 

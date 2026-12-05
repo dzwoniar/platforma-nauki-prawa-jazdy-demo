@@ -31,10 +31,26 @@ const aside = [
   ["src/proxy.ts", "src/static-demo-aside-proxy.ts"],
 ].map(([from, to]) => [join(web, from), join(web, to)]);
 for (const [from, to] of aside) if (existsSync(from)) renameSync(from, to);
+
+// Strony dynamiczne dostają generateStaticParams tylko na czas tego buildu, żeby tryb serwera
+// (next start, Docker) zostawał dokładnie taki jak bez makiety.
+const staticParams = [
+  ["src/app/nauka/[kategoria]/page.tsx", "categoryParams"],
+  ["src/app/nauka/[kategoria]/[lekcja]/page.tsx", "lessonParams"],
+].map(([file, fn]) => [join(web, file), fn]);
+const originals = new Map();
+for (const [file, fn] of staticParams) {
+  const source = readFileSync(file, "utf8");
+  originals.set(file, source);
+  writeFileSync(file, `${source}
+export { ${fn} as generateStaticParams } from "@/lib/static-params";
+`);
+}
 try {
   execSync("npx next build", { cwd: web, stdio: "inherit", env: { ...process.env, NEXT_PUBLIC_STATIC_DEMO: "1", NEXT_PUBLIC_BASE_PATH: basePath } });
 } finally {
   for (const [from, to] of aside) if (existsSync(to)) renameSync(to, from);
+  for (const [file, source] of originals) writeFileSync(file, source);
 }
 
 // 4. Next 16 zapisuje segmenty prefetch jako foldery (__next.nauka/$d$kategoria/__PAGE__.txt), a klient pyta
