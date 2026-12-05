@@ -1,0 +1,19 @@
+{
+  "name": "@platforma-nauki-prawa-jazdy/content-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "validate": "node validate.mjs",
+    "new": "node new.mjs",
+    "readiness": "node readiness-report.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

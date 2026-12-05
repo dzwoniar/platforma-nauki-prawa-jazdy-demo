@@ -1,0 +1,93 @@
+services:
+  learning-api:
+    build:
+      context: ../..
+      dockerfile: Dockerfile.go-service
+      args:
+        SERVICE: learning-api
+    environment:
+      LEARNING_API_ADDR: :8081
+      CONTENT_PACKAGES_DIR: /app/content/packages
+      CONTENT_PREVIEW_TOKEN: ${CONTENT_PREVIEW_TOKEN:-}
+    ports:
+      - "127.0.0.1:8081:8081"
+
+  identity-progress-api:
+    build:
+      context: ../..
+      dockerfile: Dockerfile.go-service
+      args:
+        SERVICE: identity-progress-api
+    environment:
+      IDENTITY_PROGRESS_API_ADDR: :8082
+      DATABASE_URL: postgres://learning_platform:${POSTGRES_PASSWORD:?Copy .env.example to .env and set a local password}@postgres:5432/learning_platform?sslmode=disable
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+      OIDC_AUDIENCE: ${OIDC_AUDIENCE:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8082:8082"
+
+  feedback-ops-api:
+    build:
+      context: ../..
+      dockerfile: Dockerfile.go-service
+      args:
+        SERVICE: feedback-ops-api
+    environment:
+      FEEDBACK_OPS_API_ADDR: :8083
+      DATABASE_URL: postgres://learning_platform:${POSTGRES_PASSWORD:?Copy .env.example to .env and set a local password}@postgres:5432/learning_platform?sslmode=disable
+    ports:
+      - "127.0.0.1:8083:8083"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ../..
+      dockerfile: Dockerfile.web
+    environment:
+      LEARNING_API_BASE_URL: http://learning-api:8081
+      FEEDBACK_OPS_API_BASE_URL: http://feedback-ops-api:8083
+      PROGRESS_API_BASE_URL: http://identity-progress-api:8082
+      # Login stays off until all of these are set (docs/AUTH-SETUP.md).
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+      OIDC_REDIRECT_URI: ${OIDC_REDIRECT_URI:-}
+      OIDC_SCOPE: ${OIDC_SCOPE:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      # Reviewer draft preview (/podglad): both empty = off.
+      CONTENT_PREVIEW_TOKEN: ${CONTENT_PREVIEW_TOKEN:-}
+      CONTENT_REVIEWER_SUBS: ${CONTENT_REVIEWER_SUBS:-}
+    depends_on:
+      - learning-api
+      - feedback-ops-api
+      - identity-progress-api
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/auth/status').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg18
+    environment:
+      POSTGRES_DB: learning_platform
+      POSTGRES_USER: learning_platform
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set a local password}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U learning_platform -d learning_platform"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:

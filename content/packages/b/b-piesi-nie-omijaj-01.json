@@ -1,0 +1,51 @@
+{
+  "id": "b-piesi-nie-omijaj-01",
+  "category": "B",
+  "learningMode": "theory",
+  "topicId": "piesi-przejscie",
+  "status": "published",
+  "reviewStatus": "verified",
+  "source": {
+    "label": "Ustawa z dnia 20 czerwca 1997 r. – Prawo o ruchu drogowym, art. 26 ust. 3",
+    "version": "tekst jednolity Dz.U. 2024 poz. 1251 (obwieszczenie Marszałka Sejmu z 21.06.2024)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240001251",
+    "checkedAt": "2026-12-03"
+  },
+  "title": "Auto stoi przed pasami",
+  "illustration": "piesi-nie-omijaj",
+  "officialContent": "Kierującemu pojazdem zabrania się: 1) wyprzedzania pojazdu na przejściu dla pieszych i bezpośrednio przed nim, z wyjątkiem przejścia, na którym ruch jest kierowany; 2) omijania pojazdu, który jechał w tym samym kierunku, lecz zatrzymał się w celu ustąpienia pierwszeństwa pieszemu; 3) jazdy wzdłuż po drodze dla pieszych lub przejściu dla pieszych, z zastrzeżeniem art. 33 ust. 6, art. 33a ust. 2 oraz art. 33b ust. 2.",
+  "officialAnswer": "Przed przejściem nie wyprzedzasz. Gdy auto obok lub przed Tobą stanęło, żeby przepuścić pieszego, nie wolno Ci go ominąć.",
+  "explanation": "Zasada: auto staje przed pasami? Ty też stajesz.\n\nDlaczego? Stojące auto zasłania Ci pieszego. Pieszy też nie widzi Ciebie. Jeśli ominiesz to auto, możesz potrącić pieszego.\n\nCo robisz:\n1. Przed przejściem i na nim nie wyprzedzasz.\n2. Auto obok albo przed Tobą stoi przed pasami? Zatrzymaj się.\n3. Ruszasz dopiero, gdy widzisz, że pasy są wolne.\n\nWyjątek: wyprzedzać wolno tylko na przejściu ze światłami albo z policjantem. Omijać auta, które stoi i przepuszcza pieszego, nie wolno nigdy.",
+  "transferCheck": {
+    "scenario": "Droga ma dwa pasy w jedną stronę. Jedziesz lewym. Na prawym pasie auto zatrzymuje się tuż przed przejściem. Pieszego nie widzisz.",
+    "question": "Co robisz?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Jadę dalej. Nikogo nie widzę.",
+        "correct": false,
+        "feedback": "Nie. Auto może zasłaniać pieszego. Omijanie auta, które stoi przed pasami, jest zabronione."
+      },
+      {
+        "id": "b",
+        "text": "Zatrzymuję się i ruszam, gdy pasy są wolne.",
+        "correct": true,
+        "feedback": "Dobrze. Auto stoi, bo pewnie przepuszcza pieszego. Ty też stajesz."
+      },
+      {
+        "id": "c",
+        "text": "Zwalniam i omijam je ostrożnie.",
+        "correct": false,
+        "feedback": "Nie. Nawet powoli nie wolno ominąć auta, które stanęło, żeby przepuścić pieszego."
+      }
+    ]
+  },
+  "reviewer": "Właściciel projektu (tymczasowy recenzent)",
+  "reviewedAt": "2026-12-03",
+  "rightsReview": {
+    "status": "cleared",
+    "basis": "Tekst ustawy jako akt normatywny nie jest przedmiotem prawa autorskiego (art. 4 pkt 1 ustawy o prawie autorskim); wyjaśnienie i ćwiczenie to własne opracowanie. Potwierdzone przez właściciela.",
+    "reviewer": "Właściciel projektu (tymczasowy recenzent)",
+    "checkedAt": "2026-12-03"
+  }
+}

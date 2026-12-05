@@ -1,0 +1,51 @@
+{
+  "id": "b-rowerzysci-przejazd-01",
+  "category": "B",
+  "learningMode": "theory",
+  "topicId": "rowerzysci",
+  "status": "draft",
+  "reviewStatus": "unverified",
+  "source": {
+    "label": "Ustawa z dnia 20 czerwca 1997 r. – Prawo o ruchu drogowym, art. 27 ust. 1 i 4",
+    "version": "tekst jednolity Dz.U. 2024 poz. 1251 (obwieszczenie Marszałka Sejmu z 21.06.2024)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240001251",
+    "checkedAt": "2026-12-03"
+  },
+  "title": "Przejazd dla rowerów",
+  "illustration": "rowerzysci-przejazd",
+  "officialContent": "Kierujący pojazdem, zbliżając się do przejazdu dla rowerów, jest obowiązany zachować szczególną ostrożność i ustąpić pierwszeństwa kierującemu rowerem, hulajnogą elektryczną lub urządzeniem transportu osobistego oraz osobie poruszającej się przy użyciu urządzenia wspomagającego ruch, znajdującym się na przejeździe. […] Kierującemu pojazdem zabrania się wyprzedzania pojazdu na przejeździe dla rowerów i bezpośrednio przed nim, z wyjątkiem przejazdu, na którym ruch jest kierowany.",
+  "officialAnswer": "Przed przejazdem dla rowerów zwalniasz i przepuszczasz rowerzystę albo hulajnogę, które już są na przejeździe. Przed przejazdem i na nim nie wyprzedzasz.",
+  "explanation": "Zasada: rowerzysta na przejeździe dla rowerów jedzie pierwszy.\n\nTo samo dotyczy hulajnogi elektrycznej, elektrycznej deskorolki, a także rolek i zwykłej hulajnogi.\n\nCo robisz:\n1. Widzisz przejazd dla rowerów (pasy z kwadratów) – zwolnij.\n2. Ktoś jest na przejeździe? Zatrzymaj się i przepuść.\n3. Przed przejazdem i na nim nie wyprzedzasz.\n\nWyjątek: wyprzedzać wolno na przejeździe ze światłami albo z policjantem.",
+  "transferCheck": {
+    "scenario": "Jedziesz prosto. Przed Tobą przejazd dla rowerów bez świateł. Na przejeździe jest już osoba na hulajnodze elektrycznej.",
+    "question": "Co robisz?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Zatrzymuję się i przepuszczam ją.",
+        "correct": true,
+        "feedback": "Dobrze. Hulajnoga na przejeździe dla rowerów jedzie pierwsza, tak jak rower."
+      },
+      {
+        "id": "b",
+        "text": "Jadę. Pierwszeństwo mają tylko rowery.",
+        "correct": false,
+        "feedback": "Nie. Przepis obejmuje też hulajnogi elektryczne i podobne urządzenia."
+      },
+      {
+        "id": "c",
+        "text": "Wyprzedzam auto przede mną, żeby zdążyć przed nią.",
+        "correct": false,
+        "feedback": "Nie. Przed przejazdem dla rowerów nie wolno wyprzedzać. A osoba na przejeździe jedzie pierwsza."
+      }
+    ]
+  },
+  "reviewer": null,
+  "reviewedAt": null,
+  "rightsReview": {
+    "status": "pending",
+    "basis": "Tekst ustawy jako akt normatywny nie jest przedmiotem prawa autorskiego (art. 4 pkt 1 ustawy o prawie autorskim); wyjaśnienie i ćwiczenie to własne opracowanie.",
+    "reviewer": "do wyznaczenia",
+    "checkedAt": "2026-12-03"
+  }
+}

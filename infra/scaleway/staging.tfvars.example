@@ -1,0 +1,4 @@
+environment    = "staging"
+region         = "fr-par"
+image_tag      = "<git-sha>"
+public_web_url = "https://<web-domain>"

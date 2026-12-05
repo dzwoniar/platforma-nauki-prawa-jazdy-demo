@@ -1,0 +1,51 @@
+{
+  "id": "b-pierwszenstwo-skret-w-lewo-01",
+  "category": "B",
+  "learningMode": "theory",
+  "topicId": "pierwszenstwo-skrzyzowanie-rownorzedne",
+  "status": "published",
+  "reviewStatus": "verified",
+  "source": {
+    "label": "Ustawa z dnia 20 czerwca 1997 r. – Prawo o ruchu drogowym, art. 25 ust. 1 i 2",
+    "version": "tekst jednolity Dz.U. 2024 poz. 1251 (obwieszczenie Marszałka Sejmu z 21.06.2024)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240001251",
+    "checkedAt": "2026-12-03"
+  },
+  "title": "Skręt w lewo na skrzyżowaniu",
+  "illustration": "skret-w-lewo",
+  "officialContent": "Kierujący pojazdem, zbliżając się do skrzyżowania, jest obowiązany zachować szczególną ostrożność i ustąpić pierwszeństwa pojazdowi nadjeżdżającemu z prawej strony, a jeżeli skręca w lewo – także jadącemu z kierunku przeciwnego na wprost lub skręcającemu w prawo.",
+  "officialAnswer": "Gdy skręcasz w lewo, przepuszczasz: tych z prawej oraz tych z naprzeciwka, którzy jadą prosto albo skręcają w prawo.",
+  "explanation": "Skręcając w lewo, przecinasz drogę autom z naprzeciwka. Dlatego czekasz na więcej osób.\n\nSprawdź po kolei:\n1. Prawa strona – ktoś jedzie? Przepuść.\n2. Naprzeciwko – ktoś jedzie prosto albo skręca w prawo? Przepuść.\n3. Auto z naprzeciwka też skręca w lewo? Tej zasady to nie dotyczy. Nadal przepuszczasz tych z prawej i jedziesz ostrożnie.\n\nNajczęstszy błąd: patrzysz tylko w prawo i wjeżdżasz pod auto z naprzeciwka.\n\nWyjątek: tramwaj. Na takim skrzyżowaniu tramwaj jedzie pierwszy, nawet z lewej.",
+  "transferCheck": {
+    "scenario": "Skrzyżowanie bez świateł i znaków. Chcesz skręcić w lewo. Z prawej nikogo nie ma. Z naprzeciwka jedzie auto z prawym kierunkowskazem – skręca w prawo.",
+    "question": "Kto jedzie pierwszy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ja. On skręca w prawo, więc mi nie przeszkadza.",
+        "correct": false,
+        "feedback": "Nie. Gdy skręcasz w lewo, przepuszczasz auto z naprzeciwka, które skręca w prawo. Oboje wjeżdżacie w tę samą ulicę."
+      },
+      {
+        "id": "b",
+        "text": "Auto z naprzeciwka. Czekam, aż skręci, potem jadę.",
+        "correct": true,
+        "feedback": "Dobrze. Z prawej nikogo nie ma, więc czekasz tylko na auto z naprzeciwka."
+      },
+      {
+        "id": "c",
+        "text": "Ten, kto pierwszy dojechał.",
+        "correct": false,
+        "feedback": "Nie. Nie liczy się, kto był pierwszy. Liczy się, skąd jedziesz i dokąd skręcasz."
+      }
+    ]
+  },
+  "reviewer": "Właściciel projektu (tymczasowy recenzent)",
+  "reviewedAt": "2026-12-03",
+  "rightsReview": {
+    "status": "cleared",
+    "basis": "Tekst ustawy jako akt normatywny nie jest przedmiotem prawa autorskiego (art. 4 pkt 1 ustawy o prawie autorskim); wyjaśnienie i ćwiczenie to własne opracowanie. Potwierdzone przez właściciela.",
+    "reviewer": "Właściciel projektu (tymczasowy recenzent)",
+    "checkedAt": "2026-12-03"
+  }
+}

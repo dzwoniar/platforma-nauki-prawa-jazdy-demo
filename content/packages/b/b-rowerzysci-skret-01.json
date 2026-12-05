@@ -1,0 +1,51 @@
+{
+  "id": "b-rowerzysci-skret-01",
+  "category": "B",
+  "learningMode": "theory",
+  "topicId": "rowerzysci",
+  "status": "draft",
+  "reviewStatus": "unverified",
+  "source": {
+    "label": "Ustawa z dnia 20 czerwca 1997 r. – Prawo o ruchu drogowym, art. 27 ust. 1a",
+    "version": "tekst jednolity Dz.U. 2024 poz. 1251 (obwieszczenie Marszałka Sejmu z 21.06.2024)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240001251",
+    "checkedAt": "2026-12-03"
+  },
+  "title": "Skręcasz – rowerzysta jedzie prosto",
+  "illustration": "rowerzysci-skret",
+  "officialContent": "Kierujący pojazdem, który skręca w drogę poprzeczną, jest obowiązany zachować szczególną ostrożność i ustąpić pierwszeństwa kierującemu rowerem, hulajnogą elektryczną lub urządzeniem transportu osobistego oraz osobie poruszającej się przy użyciu urządzenia wspomagającego ruch, jadącym na wprost po jezdni, pasie ruchu dla rowerów, drodze dla pieszych i rowerów, drodze dla rowerów lub innej części drogi, którą zamierza opuścić.",
+  "officialAnswer": "Gdy skręcasz, przepuszczasz rowerzystę, który jedzie prosto obok Ciebie – po jezdni, pasie dla rowerów albo drodze dla rowerów.",
+  "explanation": "Zasada: skręcasz? Rowerzysta, który jedzie prosto, jedzie pierwszy.\n\nNajgroźniej jest przy skręcie w prawo: rowerzysta jedzie po Twojej prawej, często w martwym polu lusterka.\n\nCo robisz:\n1. Przed skrętem spójrz w lusterko i przez ramię.\n2. Rowerzysta jedzie prosto obok Ciebie? Poczekaj, aż przejedzie.\n3. Dopiero potem skręcaj.\n\nTo samo dotyczy hulajnogi elektrycznej, elektrycznej deskorolki, rolek i zwykłej hulajnogi.",
+  "transferCheck": {
+    "scenario": "Chcesz skręcić w prawo. Obok jezdni, po Twojej prawej, jest droga dla rowerów. Jedzie nią rowerzysta prosto – zaraz będzie na wysokości Twojego auta.",
+    "question": "Co robisz?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Skręcam. Jestem przed nim.",
+        "correct": false,
+        "feedback": "Nie. Skręcając, przepuszczasz rowerzystę jadącego prosto. Możesz go nie zauważyć w martwym polu."
+      },
+      {
+        "id": "b",
+        "text": "Czekam, aż przejedzie, potem skręcam.",
+        "correct": true,
+        "feedback": "Dobrze. On jedzie prosto, Ty skręcasz – więc on jedzie pierwszy."
+      },
+      {
+        "id": "c",
+        "text": "Trąbię i skręcam powoli.",
+        "correct": false,
+        "feedback": "Nie. Klakson nie daje pierwszeństwa. Czekasz, aż rowerzysta przejedzie."
+      }
+    ]
+  },
+  "reviewer": null,
+  "reviewedAt": null,
+  "rightsReview": {
+    "status": "pending",
+    "basis": "Tekst ustawy jako akt normatywny nie jest przedmiotem prawa autorskiego (art. 4 pkt 1 ustawy o prawie autorskim); wyjaśnienie i ćwiczenie to własne opracowanie.",
+    "reviewer": "do wyznaczenia",
+    "checkedAt": "2026-12-03"
+  }
+}

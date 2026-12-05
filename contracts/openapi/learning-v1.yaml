@@ -1,0 +1,225 @@
+openapi: 3.1.1
+info:
+  title: Learning API
+  version: 1.0.0
+  description: Publiczne katalogi kategorii i tematów oraz materiały nauki. Treść wymaga źródła, wersji i statusu review.
+servers:
+  - url: http://localhost:8081
+paths:
+  /healthz:
+    get:
+      operationId: getHealth
+      summary: Liveness procesu
+      security: []
+      responses:
+        '200':
+          description: Proces odpowiada
+  /readyz:
+    get:
+      operationId: getReadiness
+      summary: Gotowość instancji
+      security: []
+      responses:
+        '200':
+          description: Instancja gotowa do obsługi
+  /api/v1/categories:
+    get:
+      operationId: listCategories
+      summary: Lista obsługiwanych kategorii
+      security: []
+      responses:
+        '200':
+          description: Kategorie B, C i praktyczne przygotowanie C+E
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Category'
+  /api/v1/materials:
+    get:
+      operationId: listPublishedMaterials
+      summary: Lista opublikowanych materiałów
+      security: []
+      parameters:
+        - in: query
+          name: category
+          required: false
+          schema:
+            type: string
+            enum: [B, C, C+E]
+      responses:
+        '200':
+          description: Materiały po weryfikacji merytorycznej i prawnej
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Material'
+        '400':
+          description: Nieobsługiwana kategoria
+        '500':
+          description: Katalog treści jest niedostępny lub zawiera niepoprawną publikację
+  /api/v1/review/materials:
+    get:
+      operationId: listUnpublishedMaterialsForReview
+      summary: Szkice i materiały w review (tylko dla recenzentów)
+      description: Istnieje tylko, gdy ustawiono CONTENT_PREVIEW_TOKEN (min. 32 znaki). Wywołuje ją serwer aplikacji web dla zalogowanych recenzentów; nigdy przeglądarka kursanta.
+      security:
+        - previewToken: []
+      responses:
+        '200':
+          description: Materiały o statusie draft lub review, z oznaczeniem statusu
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PreviewMaterial'
+        '401':
+          description: Brak lub niepoprawny token podglądu
+        '404':
+          description: Podgląd wyłączony
+        '500':
+          description: Katalog treści jest niedostępny
+components:
+  securitySchemes:
+    previewToken:
+      type: http
+      scheme: bearer
+  schemas:
+    PreviewMaterial:
+      type: object
+      required: [id, category, learningMode, topicId, status, reviewStatus]
+      properties:
+        id:
+          type: string
+        category:
+          type: string
+          enum: [B, C, C+E]
+        learningMode:
+          type: string
+          enum: [theory, practice, practical-preparation]
+        topicId:
+          type: string
+        status:
+          type: string
+          enum: [draft, review]
+        reviewStatus:
+          type: string
+          enum: [unverified, verified, rejected]
+        source:
+          oneOf:
+            - type: 'null'
+            - type: object
+              properties:
+                label:
+                  type: string
+                version:
+                  type: string
+                url:
+                  type: string
+                checkedAt:
+                  type: string
+        officialContent:
+          type: string
+        officialAnswer:
+          type: string
+        explanation:
+          type: string
+        transferCheck:
+          $ref: '#/components/schemas/TransferCheck'
+    Category:
+      type: object
+      required: [code, name, scope]
+      properties:
+        code:
+          type: string
+          enum: [B, C, C+E]
+        name:
+          type: string
+        scope:
+          type: string
+          enum: [theory-and-practice, practical-preparation]
+    Material:
+      type: object
+      required: [id, category, learningMode, topicId, source, officialContent, officialAnswer, explanation]
+      properties:
+        id:
+          type: string
+        category:
+          type: string
+          enum: [B, C, C+E]
+        learningMode:
+          type: string
+          enum: [theory, practice, practical-preparation]
+        topicId:
+          type: string
+        source:
+          $ref: '#/components/schemas/MaterialSource'
+        officialContent:
+          type: string
+        officialAnswer:
+          type: string
+        explanation:
+          type: string
+        transferCheck:
+          $ref: '#/components/schemas/TransferCheck'
+        title:
+          type: string
+          maxLength: 80
+        illustration:
+          type: string
+          pattern: '^[a-z0-9-]{1,40}$'
+    TransferCheck:
+      type: object
+      description: Zastosuj zasadę w nowej sytuacji; dokładnie jedna opcja ma correct=true.
+      required: [scenario, question, options]
+      properties:
+        scenario:
+          type: string
+        question:
+          type: string
+        options:
+          type: array
+          minItems: 2
+          maxItems: 4
+          items:
+            type: object
+            required: [id, text, correct, feedback]
+            properties:
+              id:
+                type: string
+              text:
+                type: string
+              correct:
+                type: boolean
+              feedback:
+                type: string
+    MaterialSource:
+      type: object
+      required: [label, version, url, checkedAt]
+      properties:
+        label:
+          type: string
+        version:
+          type: string
+        url:
+          type: string
+          format: uri
+        checkedAt:
+          type: string
+          format: date

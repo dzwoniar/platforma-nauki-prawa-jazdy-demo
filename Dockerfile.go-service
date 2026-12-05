@@ -1,0 +1,18 @@
+FROM golang:1.27.4 AS builder
+WORKDIR /src
+COPY go.work ./
+COPY services ./services
+COPY content/packages ./content/packages
+ARG SERVICE
+RUN test -n "$SERVICE" && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server ./services/${SERVICE}/cmd/server \
+    && mkdir -p /out/content/packages \
+    && if [ "$SERVICE" = "learning-api" ]; then cp -R content/packages/. /out/content/packages/; fi
+
+FROM scratch
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+COPY --from=builder /out/server /server
+COPY --from=builder /out/content/packages /app/content/packages
+ENV CONTENT_PACKAGES_DIR=/app/content/packages
+USER 65532:65532
+EXPOSE 8080
+ENTRYPOINT ["/server"]

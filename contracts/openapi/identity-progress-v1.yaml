@@ -1,0 +1,152 @@
+openapi: 3.1.1
+info:
+  title: Identity & Progress API
+  version: 1.0.0
+  description: Tożsamość, profil oraz historia postępu. Auth provider pozostaje nierozstrzygnięty.
+servers:
+  - url: http://localhost:8082
+paths:
+  /healthz:
+    get:
+      operationId: getHealth
+      summary: Liveness procesu
+      security: []
+      responses:
+        '200':
+          description: Proces odpowiada
+  /readyz:
+    get:
+      operationId: getReadiness
+      summary: Gotowość instancji
+      security: []
+      responses:
+        '200':
+          description: Instancja gotowa do obsługi
+        '503':
+          description: Zależności instancji (np. baza danych) są niedostępne
+  /api/v1/progress-events/import:
+    post:
+      operationId: importProgressEvents
+      summary: Dobrowolny, idempotentny import postępu demo
+      description: Import nie nadpisuje istniejącej historii; wymagane jawne potwierdzenie użytkownika przed wywołaniem.
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            type: string
+            minLength: 16
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [events]
+              properties:
+                events:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/ProgressEvent'
+      responses:
+        '200':
+          description: Import zakończony lub bezpiecznie powtórzony
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImportResult'
+        '400':
+          description: Nieprawidłowy pakiet importu (wszystko albo nic, maks. 500 zdarzeń)
+        '401':
+          description: Wymagana aktywna sesja
+        '503':
+          description: Postęp konta jest niedostępny lub nieskonfigurowany
+  /api/v1/progress-events:
+    get:
+      operationId: exportProgressEvents
+      summary: Pobranie całej historii nauki konta (DATA-01)
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Historia nauki w kolejności chronologicznej
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [version, events]
+                properties:
+                  version:
+                    type: integer
+                    const: 1
+                  events:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ProgressEvent'
+        '401':
+          description: Wymagana aktywna sesja
+        '503':
+          description: Postęp konta jest niedostępny lub nieskonfigurowany
+    delete:
+      operationId: deleteProgressEvents
+      summary: Usunięcie całej historii nauki konta (DATA-01)
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Historia usunięta
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [deleted]
+                properties:
+                  deleted:
+                    type: integer
+                    minimum: 0
+        '401':
+          description: Wymagana aktywna sesja
+        '503':
+          description: Postęp konta jest niedostępny lub nieskonfigurowany
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Token JWT dostawcy OIDC (ZITADEL, ADR-0005); konto = claim `sub`.
+  schemas:
+    ImportResult:
+      type: object
+      required: [received, imported, skipped]
+      properties:
+        received:
+          type: integer
+        imported:
+          type: integer
+          description: Nowe zdarzenia zapisane na koncie
+        skipped:
+          type: integer
+          description: Zdarzenia już obecne na koncie (nie nadpisane)
+    ProgressEvent:
+      type: object
+      required: [eventId, occurredAt, activityType]
+      description: Zdarzenie nauki; dla activityType=answer pole correct jest wymagane, dla scenario-check (sprawdzenie w nowej sytuacji) opcjonalne.
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        occurredAt:
+          type: string
+          format: date-time
+        activityType:
+          type: string
+          enum: [answer, did-not-understand, explanation-check, scenario-check]
+        materialId:
+          type: string
+        correct:
+          type: boolean
+          description: Poprawność odpowiedzi (tylko dla activityType=answer i scenario-check).

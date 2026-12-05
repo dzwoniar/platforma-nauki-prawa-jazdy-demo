@@ -1,0 +1,7 @@
+go 1.27.4
+
+use (
+	./services/learning-api
+	./services/identity-progress-api
+	./services/feedback-ops-api
+)

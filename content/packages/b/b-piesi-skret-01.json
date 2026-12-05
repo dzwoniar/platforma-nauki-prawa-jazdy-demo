@@ -1,0 +1,51 @@
+{
+  "id": "b-piesi-skret-01",
+  "category": "B",
+  "learningMode": "theory",
+  "topicId": "piesi-przejscie",
+  "status": "published",
+  "reviewStatus": "verified",
+  "source": {
+    "label": "Ustawa z dnia 20 czerwca 1997 r. – Prawo o ruchu drogowym, art. 26 ust. 2",
+    "version": "tekst jednolity Dz.U. 2024 poz. 1251 (obwieszczenie Marszałka Sejmu z 21.06.2024)",
+    "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240001251",
+    "checkedAt": "2026-12-03"
+  },
+  "title": "Skręcasz – piesi idą pierwsi",
+  "illustration": "piesi-skret",
+  "officialContent": "Kierujący pojazdem, który skręca w drogę poprzeczną, jest obowiązany ustąpić pierwszeństwa pieszemu przechodzącemu na skrzyżowaniu przez jezdnię drogi, na którą wjeżdża.",
+  "officialAnswer": "Gdy skręcasz w inną ulicę, przepuszczasz pieszych, którzy przechodzą przez tę ulicę na skrzyżowaniu.",
+  "explanation": "Zasada: skręcasz? Piesi na ulicy, w którą wjeżdżasz, idą pierwsi.\n\nTo działa na skrzyżowaniu. Także wtedy, gdy masz zielone światło, a piesi też mają zielone.\n\nCo robisz:\n1. Przed skrętem popatrz na ulicę, w którą wjeżdżasz.\n2. Ktoś przez nią przechodzi? Zatrzymaj się i przepuść.\n3. Przy skręcie w prawo uważaj szczególnie – pieszy może być tuż za rogiem.",
+  "transferCheck": {
+    "scenario": "Masz zielone światło i skręcasz w prawo. Na ulicy, w którą skręcasz, piesi przechodzą przez pasy. Oni też mają zielone.",
+    "question": "Co robisz?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Jadę. Mam zielone.",
+        "correct": false,
+        "feedback": "Nie. Zielone pozwala Ci jechać, ale piesi na ulicy, w którą skręcasz, idą pierwsi."
+      },
+      {
+        "id": "b",
+        "text": "Czekam, aż przejdą, potem skręcam.",
+        "correct": true,
+        "feedback": "Dobrze. Skręcasz, więc przepuszczasz pieszych na ulicy, w którą wjeżdżasz."
+      },
+      {
+        "id": "c",
+        "text": "Skręcam szybko, zanim dojdą do mojego pasa.",
+        "correct": false,
+        "feedback": "Nie. Nie ścigasz się z pieszym. Czekasz, aż przejdzie."
+      }
+    ]
+  },
+  "reviewer": "Właściciel projektu (tymczasowy recenzent)",
+  "reviewedAt": "2026-12-03",
+  "rightsReview": {
+    "status": "cleared",
+    "basis": "Tekst ustawy jako akt normatywny nie jest przedmiotem prawa autorskiego (art. 4 pkt 1 ustawy o prawie autorskim); wyjaśnienie i ćwiczenie to własne opracowanie. Potwierdzone przez właściciela.",
+    "reviewer": "Właściciel projektu (tymczasowy recenzent)",
+    "checkedAt": "2026-12-03"
+  }
+}

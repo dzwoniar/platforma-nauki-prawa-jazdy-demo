@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/material.schema.json",
+  "title": "Learning material metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "category", "learningMode", "topicId", "status", "reviewStatus"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "category": { "enum": ["B", "C", "C+E"] },
+    "learningMode": { "enum": ["theory", "practice", "practical-preparation"] },
+    "topicId": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["draft", "review", "published", "withdrawn"] },
+    "reviewStatus": { "enum": ["unverified", "verified", "rejected"] },
+    "source": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["label", "version"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "checkedAt": { "type": "string", "format": "date" }
+      }
+    },
+    "officialContent": { "type": ["string", "null"] },
+    "officialAnswer": { "type": ["string", "null"] },
+    "explanation": { "type": ["string", "null"] },
+    "title": { "description": "Krótki tytuł lekcji (prosty język).", "type": ["string", "null"], "minLength": 1, "maxLength": 80 },
+    "illustration": { "description": "Klucz rysunku sytuacji w aplikacji web.", "type": ["string", "null"], "pattern": "^[a-z0-9-]{1,40}$" },
+    "transferCheck": {
+      "description": "Zastosuj zasadę w nowej sytuacji: dokładnie jedna poprawna odpowiedź, każda opcja z informacją zwrotną.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["scenario", "question", "options"],
+      "properties": {
+        "scenario": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "question": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "text", "correct", "feedback"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9-]{1,20}$" },
+              "text": { "type": "string", "minLength": 1, "maxLength": 300 },
+              "correct": { "type": "boolean" },
+              "feedback": { "type": "string", "minLength": 1, "maxLength": 800 }
+            }
+          },
+          "contains": { "type": "object", "required": ["correct"], "properties": { "correct": { "const": true } } },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      }
+    },
+    "reviewer": { "type": ["string", "null"] },
+    "reviewedAt": { "type": ["string", "null"], "format": "date" },
+    "rightsReview": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["status", "basis", "reviewer", "checkedAt"],
+      "properties": {
+        "status": { "enum": ["pending", "cleared", "rejected"] },
+        "basis": { "type": "string", "minLength": 1 },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "checkedAt": { "type": "string", "format": "date" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "reviewStatus": { "const": "verified" } } },
+      "then": {
+        "required": ["source", "reviewer"],
+        "properties": {
+          "source": { "type": "object" },
+          "reviewer": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "published" } } },
+      "then": {
+        "required": ["source", "officialContent", "officialAnswer", "explanation", "reviewer", "reviewedAt", "rightsReview"],
+        "properties": {
+          "reviewStatus": { "const": "verified" },
+          "source": {
+            "type": "object",
+            "required": ["label", "version", "url", "checkedAt"],
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "version": { "type": "string", "minLength": 1 },
+              "url": { "type": "string", "format": "uri" },
+              "checkedAt": { "type": "string", "format": "date" }
+            }
+          },
+          "officialContent": { "type": "string", "minLength": 1 },
+          "officialAnswer": { "type": "string", "minLength": 1 },
+          "explanation": { "type": "string", "minLength": 1 },
+          "reviewer": { "type": "string", "minLength": 1 },
+          "reviewedAt": { "type": "string", "format": "date" },
+          "rightsReview": {
+            "type": "object",
+            "properties": { "status": { "const": "cleared" } }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "category": { "const": "C+E" } } },
+      "then": { "properties": { "learningMode": { "const": "practical-preparation" } } },
+      "else": { "properties": { "learningMode": { "enum": ["theory", "practice"] } } }
+    }
+  ]
+}

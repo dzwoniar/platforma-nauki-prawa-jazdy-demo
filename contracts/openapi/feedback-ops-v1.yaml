@@ -1,0 +1,106 @@
+openapi: 3.1.1
+info:
+  title: Feedback & Product Ops API
+  version: 1.0.0
+  description: Szybkie przyjęcie feedbacku; analiza i tworzenie backlogu są asynchroniczne.
+servers:
+  - url: http://localhost:8083
+paths:
+  /healthz:
+    get:
+      operationId: getHealth
+      summary: Liveness procesu
+      security: []
+      responses:
+        '200':
+          description: Proces odpowiada
+  /readyz:
+    get:
+      operationId: getReadiness
+      summary: Gotowość instancji
+      security: []
+      responses:
+        '200':
+          description: Instancja gotowa do obsługi
+  /api/v1/feedback:
+    post:
+      operationId: submitFeedback
+      summary: Zgłoś szybką reakcję do materiału
+      security:
+        - {}
+        - BearerAuth: []
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            type: string
+            minLength: 16
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [materialId, signal]
+              properties:
+                materialId:
+                  type: string
+                signal:
+                  type: string
+                  enum: [helpful, unclear, incorrect]
+                comment:
+                  type: string
+                  maxLength: 2000
+      responses:
+        '202':
+          description: Zgłoszenie przyjęte do asynchronicznej analizy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedbackReceipt'
+        '400':
+          description: Nieprawidłowe zgłoszenie
+        '409':
+          description: Klucz idempotencji użyty wcześniej dla innej treści zgłoszenia
+  /api/v1/feedback/{feedbackId}:
+    get:
+      operationId: getFeedbackStatus
+      summary: Sprawdź status przyjętego zgłoszenia
+      description: Identyfikator zgłoszenia jest losowym UUID z potwierdzenia. Odpowiedź nie zawiera treści zgłoszenia.
+      security:
+        - {}
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: feedbackId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Aktualny status zgłoszenia
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedbackReceipt'
+        '404':
+          description: Zgłoszenie nieznane lub potwierdzenie wygasło
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    FeedbackReceipt:
+      type: object
+      required: [feedbackId, status]
+      properties:
+        feedbackId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          const: received

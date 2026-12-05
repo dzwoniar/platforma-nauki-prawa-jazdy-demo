@@ -1,0 +1,109 @@
+# Free-tier deployment (ADR-0006): four Docker web services on Render's free plan in Frankfurt.
+# Free services sleep after ~15 min idle; the first request then takes up to a minute.
+# Secrets are never stored here: values marked `sync: false` are entered in the Render dashboard.
+# Render passes service environment variables to `docker build` as build args, which is how
+# Dockerfile.go-service receives SERVICE.
+services:
+  - type: web
+    name: platforma-learning-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile.go-service
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: SERVICE
+        value: learning-api
+      - key: LEARNING_API_ADDR
+        value: ":10000"
+      # Reviewer preview: Render generates the token; the web service reads the same value.
+      - key: CONTENT_PREVIEW_TOKEN
+        generateValue: true
+
+  - type: web
+    name: platforma-identity-progress-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile.go-service
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: SERVICE
+        value: identity-progress-api
+      - key: IDENTITY_PROGRESS_API_ADDR
+        value: ":10000"
+      # Neon free PostgreSQL connection string (sslmode=require), entered in the dashboard.
+      - key: DATABASE_URL
+        sync: false
+      - key: OIDC_ISSUER
+        value: https://<twoja-instancja>.zitadel.cloud
+      - key: OIDC_AUDIENCE
+        value: "<project-id>"
+
+  - type: web
+    name: platforma-feedback-ops-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile.go-service
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: SERVICE
+        value: feedback-ops-api
+      - key: FEEDBACK_OPS_API_ADDR
+        value: ":10000"
+      # Same Neon database as the progress service; feedback uses its own tables.
+      - key: DATABASE_URL
+        fromService:
+          type: web
+          name: platforma-identity-progress-api
+          envVarKey: DATABASE_URL
+
+  - type: web
+    name: platforma-web
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile.web
+    dockerContext: .
+    healthCheckPath: /api/auth/status
+    autoDeploy: false
+    envVars:
+      - key: PORT
+        value: "10000"
+      # Public https URLs of the three API services (shown on each service page after creation).
+      - key: LEARNING_API_BASE_URL
+        sync: false
+      - key: PROGRESS_API_BASE_URL
+        sync: false
+      - key: FEEDBACK_OPS_API_BASE_URL
+        sync: false
+      - key: UPSTREAM_TIMEOUT_MS
+        value: "60000"
+      # Browsers remember to use HTTPS only for a year (sent on page responses).
+      - key: HSTS_MAX_AGE
+        value: "31536000"
+      - key: OIDC_ISSUER
+        value: https://<twoja-instancja>.zitadel.cloud
+      - key: OIDC_CLIENT_ID
+        value: "<client-id>"
+      - key: OIDC_SCOPE
+        value: openid urn:zitadel:iam:org:project:id:<project-id>:aud
+      # https://<adres platforma-web>/api/auth/callback/zitadel — must also be added in ZITADEL.
+      - key: OIDC_REDIRECT_URI
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: CONTENT_PREVIEW_TOKEN
+        fromService:
+          type: web
+          name: platforma-learning-api
+          envVarKey: CONTENT_PREVIEW_TOKEN
+      - key: CONTENT_REVIEWER_SUBS
+        sync: false

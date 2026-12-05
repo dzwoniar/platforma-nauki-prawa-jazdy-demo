@@ -1,0 +1,4 @@
+extends:
+  - minimal
+rules:
+  no-server-example.com: off

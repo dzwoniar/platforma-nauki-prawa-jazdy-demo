@@ -1,0 +1,38 @@
+name: Błąd produktu lub kodu
+description: Zgłoś odtwarzalny problem bez danych osobowych użytkowników.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: textarea
+    id: symptom
+    attributes:
+      label: Objaw
+      description: Co się stało? Nie wklejaj PII, tokenów ani surowych zgłoszeń.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Kroki odtworzenia
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Oczekiwany rezultat
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Obszar
+      options:
+        - web
+        - learning-api
+        - identity-progress-api
+        - feedback-ops-api
+        - content-pipeline
+        - infrastructure
+        - unknown
+    validations:
+      required: true
